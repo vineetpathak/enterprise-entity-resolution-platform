@@ -1,5 +1,5 @@
 from __future__ import annotations
-
+from app.merge.validation import validate_merge
 from typing import Any, Optional
 
 from app.merge.audit import MergeAudit
@@ -11,6 +11,7 @@ class MergeEngine:
         self.policy = policy or SurvivorshipPolicy()
 
     def merge(self, left: dict[str, Any], right: dict[str, Any], *, preferred_source: Optional[str] = "left") -> dict[str, Any]:
+        validate_merge(left, right)
         fields = [
             "entity_id",
             "source_id",
@@ -43,6 +44,7 @@ class MergeEngine:
             },
         )
         return merged
+
 
     def revert_merge(self, merged_record: dict[str, Any], *, reason: str = "manual_reversal") -> dict[str, Any]:
         reverted = dict(merged_record)

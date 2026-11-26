@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
-
+from app.merge.validation import MergeValidationError
 from app.api.dependencies import get_db
 from app.database.repositories import SourceRecordRepository, list_source_records, save_source_record
 from app.entities.schemas import CompanyRecord
@@ -40,7 +40,15 @@ def merge_records(payload: MergeRequest, db: Session = Depends(get_db)) -> dict:
 
     left = CompanyRecord.model_validate(left_records[0]).model_dump(mode="json")
     right = CompanyRecord.model_validate(right_records[0]).model_dump(mode="json")
-    merged = MergeEngine().merge(left, right, preferred_source=payload.preferred_source)
+    try:
+        merged = MergeEngine().merge(
+            left, right, preferred_source=payload.preferred_source
+        )
+    except MergeValidationError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=str(exc),
+        ) from exc
     return {
         "merged_record": merged,
         "reason": payload.reason,

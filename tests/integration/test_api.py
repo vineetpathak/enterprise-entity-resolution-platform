@@ -104,6 +104,53 @@ def test_merge_records_endpoint():
     assert payload["merged_record"]["source_record_ids"]
 
 
+def test_merge_records_api_blocks_conflicting_lei():
+    uid = uuid4().hex[:8]
+    db = SessionLocal()
+
+    db.add_all([
+        SourceRecord(
+            entity_id=f"UNSAFE-LEFT-{uid}",
+            source_id=f"UNSAFE-LEFT-SOURCE-{uid}",
+            source_system="crm",
+            legal_name="Northwind Traders Ltd",
+            normalized_name="northwind traders ltd",
+            country="US",
+            registered_address="101 Main St",
+            registration_number="REG-100",
+            tax_identifier="TAX-100",
+            lei="LEI-100",
+        ),
+        SourceRecord(
+            entity_id=f"UNSAFE-RIGHT-{uid}",
+            source_id=f"UNSAFE-RIGHT-SOURCE-{uid}",
+            source_system="erp",
+            legal_name="Northwind Traders Ltd",
+            normalized_name="northwind traders ltd",
+            country="US",
+            registered_address="101 Main St",
+            registration_number="REG-100",
+            tax_identifier="TAX-100",
+            lei="LEI-200",
+        ),
+    ])
+
+    db.commit()
+    db.close()
+
+    response = client.post(
+        "/api/v1/records/merge",
+        json={
+            "left_entity_id": f"UNSAFE-LEFT-{uid}",
+            "right_entity_id": f"UNSAFE-RIGHT-{uid}",
+            "preferred_source": "left",
+        },
+    )
+
+    assert response.status_code == 409
+    assert "Conflicting lei" in response.json()["detail"]
+
+
 def test_golden_record_lifecycle_endpoints():
     uid = uuid4().hex[:8]
     db = SessionLocal()
