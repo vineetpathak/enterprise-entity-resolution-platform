@@ -1,0 +1,1762 @@
+{
+  "benchmark": "Synthetic legal entity merge safety",
+  "dataset_type": "synthetic",
+  "synthetic_record_count": 100,
+  "manual_edge_case_count": 6,
+  "number_of_cases": 247,
+  "baseline": {
+    "true_positives": 21,
+    "false_positives": 226,
+    "true_negatives": 0,
+    "false_negatives": 0,
+    "precision": 0.085,
+    "recall": 1.0,
+    "f1_score": 0.1567,
+    "false_merge_rate": 0.915,
+    "false_positive_rate": 1.0,
+    "total_cases": 247
+  },
+  "improved": {
+    "true_positives": 21,
+    "false_positives": 0,
+    "true_negatives": 226,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "false_merge_rate": 0.0,
+    "false_positive_rate": 0.0,
+    "total_cases": 247
+  },
+  "cases": [
+    {
+      "case_id": "valid_same_company",
+      "description": "Same company with matching identifiers",
+      "expected_merge": true,
+      "baseline_merge": true,
+      "improved_merge": true
+    },
+    {
+      "case_id": "conflicting_lei",
+      "description": "Different LEIs",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "conflicting_registration",
+      "description": "Different registration numbers",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "parent_subsidiary",
+      "description": "Parent and subsidiary are separate entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "shared_website_only",
+      "description": "Different legal entities sharing a website",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "missing_identity",
+      "description": "Both records have missing identity information",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0001",
+      "description": "duplicate company record",
+      "expected_merge": true,
+      "baseline_merge": true,
+      "improved_merge": true
+    },
+    {
+      "case_id": "synthetic_0002",
+      "description": "duplicate company record",
+      "expected_merge": true,
+      "baseline_merge": true,
+      "improved_merge": true
+    },
+    {
+      "case_id": "synthetic_0003",
+      "description": "duplicate company record",
+      "expected_merge": true,
+      "baseline_merge": true,
+      "improved_merge": true
+    },
+    {
+      "case_id": "synthetic_0004",
+      "description": "duplicate company record",
+      "expected_merge": true,
+      "baseline_merge": true,
+      "improved_merge": true
+    },
+    {
+      "case_id": "synthetic_0005",
+      "description": "duplicate company record",
+      "expected_merge": true,
+      "baseline_merge": true,
+      "improved_merge": true
+    },
+    {
+      "case_id": "synthetic_0006",
+      "description": "duplicate company record",
+      "expected_merge": true,
+      "baseline_merge": true,
+      "improved_merge": true
+    },
+    {
+      "case_id": "synthetic_0007",
+      "description": "duplicate company record",
+      "expected_merge": true,
+      "baseline_merge": true,
+      "improved_merge": true
+    },
+    {
+      "case_id": "synthetic_0008",
+      "description": "duplicate company record",
+      "expected_merge": true,
+      "baseline_merge": true,
+      "improved_merge": true
+    },
+    {
+      "case_id": "synthetic_0009",
+      "description": "duplicate company record",
+      "expected_merge": true,
+      "baseline_merge": true,
+      "improved_merge": true
+    },
+    {
+      "case_id": "synthetic_0010",
+      "description": "duplicate company record",
+      "expected_merge": true,
+      "baseline_merge": true,
+      "improved_merge": true
+    },
+    {
+      "case_id": "synthetic_0011",
+      "description": "duplicate company record",
+      "expected_merge": true,
+      "baseline_merge": true,
+      "improved_merge": true
+    },
+    {
+      "case_id": "synthetic_0012",
+      "description": "duplicate company record",
+      "expected_merge": true,
+      "baseline_merge": true,
+      "improved_merge": true
+    },
+    {
+      "case_id": "synthetic_0013",
+      "description": "duplicate company record",
+      "expected_merge": true,
+      "baseline_merge": true,
+      "improved_merge": true
+    },
+    {
+      "case_id": "synthetic_0014",
+      "description": "duplicate company record",
+      "expected_merge": true,
+      "baseline_merge": true,
+      "improved_merge": true
+    },
+    {
+      "case_id": "synthetic_0015",
+      "description": "duplicate company record",
+      "expected_merge": true,
+      "baseline_merge": true,
+      "improved_merge": true
+    },
+    {
+      "case_id": "synthetic_0016",
+      "description": "duplicate company record",
+      "expected_merge": true,
+      "baseline_merge": true,
+      "improved_merge": true
+    },
+    {
+      "case_id": "synthetic_0017",
+      "description": "duplicate company record",
+      "expected_merge": true,
+      "baseline_merge": true,
+      "improved_merge": true
+    },
+    {
+      "case_id": "synthetic_0018",
+      "description": "duplicate company record",
+      "expected_merge": true,
+      "baseline_merge": true,
+      "improved_merge": true
+    },
+    {
+      "case_id": "synthetic_0019",
+      "description": "duplicate company record",
+      "expected_merge": true,
+      "baseline_merge": true,
+      "improved_merge": true
+    },
+    {
+      "case_id": "synthetic_0020",
+      "description": "duplicate company record",
+      "expected_merge": true,
+      "baseline_merge": true,
+      "improved_merge": true
+    },
+    {
+      "case_id": "synthetic_0021",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0022",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0023",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0024",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0025",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0026",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0027",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0028",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0029",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0030",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0031",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0032",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0033",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0034",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0035",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0036",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0037",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0038",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0039",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0040",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0041",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0042",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0043",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0044",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0045",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0046",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0047",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0048",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0049",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0050",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0051",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0052",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0053",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0054",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0055",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0056",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0057",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0058",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0059",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0060",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0061",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0062",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0063",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0064",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0065",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0066",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0067",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0068",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0069",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0070",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0071",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0072",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0073",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0074",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0075",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0076",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0077",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0078",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0079",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0080",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0081",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0082",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0083",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0084",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0085",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0086",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0087",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0088",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0089",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0090",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0091",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0092",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0093",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0094",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0095",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0096",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0097",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0098",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0099",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0100",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0101",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0102",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0103",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0104",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0105",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0106",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0107",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0108",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0109",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0110",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0111",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0112",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0113",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0114",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0115",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0116",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0117",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0118",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0119",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0120",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0121",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0122",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0123",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0124",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0125",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0126",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0127",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0128",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0129",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0130",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0131",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0132",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0133",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0134",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0135",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0136",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0137",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0138",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0139",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0140",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0141",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0142",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0143",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0144",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0145",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0146",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0147",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0148",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0149",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0150",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0151",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0152",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0153",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0154",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0155",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0156",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0157",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0158",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0159",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0160",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0161",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0162",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0163",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0164",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0165",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0166",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0167",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0168",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0169",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0170",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0171",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0172",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0173",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0174",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0175",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0176",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0177",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0178",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0179",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0180",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0181",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0182",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0183",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0184",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0185",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0186",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0187",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0188",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0189",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0190",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0191",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0192",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0193",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0194",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0195",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0196",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0197",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0198",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0199",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0200",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0201",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0202",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0203",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0204",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0205",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0206",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0207",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0208",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0209",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0210",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0211",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0212",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0213",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0214",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0215",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0216",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0217",
+      "description": "different legal entities",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0218",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0219",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0220",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0221",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0222",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0223",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0224",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0225",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0226",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0227",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0228",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0229",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0230",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0231",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0232",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0233",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0234",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0235",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0236",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0237",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0238",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0239",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0240",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    },
+    {
+      "case_id": "synthetic_0241",
+      "description": "conflicting identifier edge case",
+      "expected_merge": false,
+      "baseline_merge": true,
+      "improved_merge": false
+    }
+  ]
+}
