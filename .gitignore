@@ -1,13 +1,46 @@
-__pycache__/
-*.pyc
-*.pyo
-*.egg-info/
-.pytest_cache/
+# Python environments
 .venv/
-.env
-*.db
+.venv_*/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Testing
+.pytest_cache/
 .coverage
 htmlcov/
-.streamlit/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Generated databases
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
 .idea/
+.vscode/
+
+# Generated files
+dist/
+build/
+*.log
+
+
+# Local archives
+*.zip
+
+
+# Local archives
+*.zip
+
+# Python package metadata
+*.egg-info/
+
+# macOS
 .DS_Store
