@@ -17,7 +17,7 @@ htmlcov/
 .env.*
 !.env.example
 
-# Generated databases
+# Databases
 *.db
 *.sqlite
 *.sqlite3
@@ -30,17 +30,10 @@ htmlcov/
 dist/
 build/
 *.log
-
-
-# Local archives
-*.zip
-
-
-# Local archives
-*.zip
-
-# Python package metadata
 *.egg-info/
+
+# Archives
+*.zip
 
 # macOS
 .DS_Store
